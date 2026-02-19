@@ -1,0 +1,107 @@
+{
+  "name": "@elizaos/plugin-obsidian",
+  "description": "Obsidian CLI full-parity integration plugin for ElizaOS",
+  "version": "1.7.3-alpha.3",
+  "type": "module",
+  "main": "dist/index.js",
+  "module": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "packageType": "plugin",
+  "platform": "node",
+  "license": "MIT",
+  "keywords": [
+    "plugin",
+    "elizaos",
+    "obsidian",
+    "notes"
+  ],
+  "homepage": "https://elizaos.ai",
+  "exports": {
+    "./package.json": "./package.json",
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      }
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "package.json"
+  ],
+  "dependencies": {
+    "@elizaos/core": "^1.7.2",
+    "zod": "^4.3.5"
+  },
+  "devDependencies": {
+    "dotenv": "^17.2.3",
+    "prettier": "^3.7.4",
+    "typescript": "^5.9.3"
+  },
+  "scripts": {
+    "start": "elizaos start",
+    "dev": "elizaos dev",
+    "build": "bun run build.ts",
+    "build:watch": "bun run build.ts --watch",
+    "postinstall": "node -e \"const fs=require('fs');const path=require('path');const zodPath=path.join('node_modules','zod');if(fs.existsSync(zodPath)){fs.writeFileSync(path.join(zodPath,'v3.js'),'module.exports=require(\\\"./lib/index.js\\\");');fs.writeFileSync(path.join(zodPath,'v3.d.ts'),'export * from \\\"./lib/index\\\";');}\" || true",
+    "test": "bun test",
+    "format": "prettier --write ./src"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "resolutions": {
+    "zod": "4.3.5"
+  },
+  "agentConfig": {
+    "pluginType": "elizaos:plugin:1.0.0",
+    "pluginParameters": {
+      "OBSIDIAN_CLI_PATH": {
+        "type": "string",
+        "description": "Path to obsidian CLI binary (default: obsidian)",
+        "required": false
+      },
+      "OBSIDIAN_VAULT_PATH": {
+        "type": "string",
+        "description": "Absolute path to the Obsidian vault",
+        "required": true
+      },
+      "OBSIDIAN_ALLOWED_COMMANDS": {
+        "type": "string",
+        "description": "Comma-separated canonical command allowlist (for example: search,tasks,property:set,sync:status)",
+        "required": false
+      },
+      "OBSIDIAN_ALLOWED_OPERATIONS": {
+        "type": "string",
+        "description": "Deprecated alias for OBSIDIAN_ALLOWED_COMMANDS",
+        "required": false
+      },
+      "OBSIDIAN_ENABLE_WRITES": {
+        "type": "boolean",
+        "description": "Enable mutating/dangerous operations (default: false)",
+        "required": false
+      },
+      "OBSIDIAN_TIMEOUT_MS": {
+        "type": "number",
+        "description": "CLI timeout in milliseconds (default: 15000)",
+        "required": false
+      },
+      "OBSIDIAN_MAX_OUTPUT_CHARS": {
+        "type": "number",
+        "description": "Max output size returned to runtime (default: 12000)",
+        "required": false
+      },
+      "OBSIDAN_CLI_PATH": {
+        "type": "string",
+        "description": "Deprecated alias for OBSIDIAN_CLI_PATH",
+        "required": false
+      },
+      "OBSIDAN_VAULT_PATH": {
+        "type": "string",
+        "description": "Deprecated alias for OBSIDIAN_VAULT_PATH",
+        "required": false
+      }
+    }
+  }
+}
